@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prode Mundial 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080c14;--surface:#0f1623;--surface2:#151e30;--surface3:#1a2540;--border:#1e2d45;--border2:#253555;--accent:#f0c040;--accent2:#d4a820;--red:#e84040;--green:#22c55e;--blue:#3b82f6;--text:#dde4f0;--muted:#5a6a88;--radius:10px;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:var(--bg);color:var(--text);font-family:'Barlow',sans-serif;min-height:100vh;overflow-x:hidden;}
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(240,192,64,0.07) 0%,transparent 70%),radial-gradient(ellipse 50% 40% at 100% 80%,rgba(59,130,246,0.04) 0%,transparent 60%);}
+.container{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:20px 16px;}
+header{background:linear-gradient(180deg,#0a1020 0%,#080c14 100%);border-bottom:2px solid var(--accent);position:sticky;top:0;z-index:100;box-shadow:0 4px 40px rgba(0,0,0,0.6);}
+.header-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;gap:12px;}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.logo-ball{font-size:1.8rem;animation:spin 8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.logo-text .title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--accent);letter-spacing:2px;line-height:1;}
+.logo-text .sub{font-size:0.6rem;color:var(--muted);letter-spacing:3px;text-transform:uppercase;}
+nav{display:flex;gap:3px;flex-wrap:wrap;}
+.nav-btn{background:transparent;border:1px solid transparent;color:var(--muted);padding:7px 11px;border-radius:6px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:all 0.2s;white-space:nowrap;}
+.nav-btn:hover{color:var(--text);border-color:var(--border2);}
+.nav-btn.active{background:var(--accent);color:#080c14;border-color:var(--accent);}
+#loading-overlay{position:fixed;inset:0;background:var(--bg);z-index:999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;}
+.spinner{width:44px;height:44px;border:3px solid var(--surface3);border-top-color:var(--accent);border-radius:50%;animation:spin 0.8s linear infinite;}
+.loading-text{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:var(--muted);letter-spacing:2px;}
+.view{display:none;animation:fadeIn 0.3s ease;}
+.view.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;margin-bottom:14px;}
+.card-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--accent);letter-spacing:1px;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.form-group{display:flex;flex-direction:column;gap:5px;}
+.form-group label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;}
+.form-group input,.form-group select{background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:6px;font-family:'Barlow',sans-serif;font-size:0.9rem;transition:border-color 0.2s;}
+.form-group input:focus,.form-group select:focus{outline:none;border-color:var(--accent);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+@media(max-width:500px){.form-grid{grid-template-columns:1fr;}}
+.btn{padding:10px 20px;border-radius:7px;border:none;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:1px;text-transform:uppercase;transition:all 0.2s;}
+.btn-primary{background:var(--accent);color:#080c14;}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-1px);}
+.btn-primary:disabled{background:var(--surface3);color:var(--muted);cursor:not-allowed;transform:none;}
+.btn-outline{background:transparent;border:1px solid var(--border2);color:var(--muted);}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.btn-sm{padding:6px 12px;font-size:0.78rem;}
+.w100{width:100%;}
+.tabs{display:flex;gap:4px;margin-bottom:14px;flex-wrap:wrap;}
+.tab-btn{background:var(--surface2);border:1px solid var(--border);color:var(--muted);padding:7px 13px;border-radius:6px;cursor:pointer;font-family:'Barlow Condensed',sans-serif;font-size:0.8rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:all 0.2s;}
+.tab-btn.active{background:var(--accent);color:#080c14;border-color:var(--accent);}
+.tab-btn:hover:not(.active){border-color:var(--border2);color:var(--text);}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--accent);letter-spacing:1px;}
+.text-muted{color:var(--muted);font-size:0.82rem;}
+.prize-banner{background:linear-gradient(135deg,#1a1200,#241a00 50%,#1a1200);border:1px solid var(--accent);border-radius:var(--radius);padding:16px 20px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.prize-info .prize-label{font-size:0.7rem;color:var(--accent2);text-transform:uppercase;letter-spacing:2px;}
+.prize-info .prize-amount{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;color:var(--accent);line-height:1;}
+.prize-info .prize-sub{font-size:0.75rem;color:var(--muted);}
+.prize-leader{text-align:right;}
+.prize-leader .leader-label{font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.prize-leader .leader-name{font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;color:var(--accent);}
+.rank-table{width:100%;border-collapse:collapse;}
+.rank-table th{text-align:left;padding:8px 10px;font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;border-bottom:1px solid var(--border);}
+.rank-table td{padding:9px 10px;border-bottom:1px solid #0f1826;font-size:0.88rem;vertical-align:middle;}
+.rank-table tr:last-child td{border-bottom:none;}
+.rank-table tr:hover td{background:rgba(255,255,255,0.02);}
+.rank-pos{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;width:28px;display:inline-block;text-align:center;}
+.rank-pos.p1{color:var(--accent);}.rank-pos.p2{color:#b0bdd0;}.rank-pos.p3{color:#c87941;}
+.rank-pts{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;color:var(--accent);}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:0.72rem;font-weight:700;}
+.badge-green{background:#0d3320;color:var(--green);}
+.progress-bar{height:3px;background:var(--surface3);border-radius:2px;overflow:hidden;margin-top:6px;}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--green));border-radius:2px;transition:width 0.5s ease;}
+.match-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 12px;background:var(--surface2);border-radius:7px;margin-bottom:5px;border:1px solid var(--border);transition:border-color 0.15s;}
+.match-row.exact{border-color:rgba(34,197,94,0.5);background:rgba(34,197,94,0.04);}
+.match-row.partial{border-color:rgba(240,192,64,0.4);background:rgba(240,192,64,0.03);}
+.match-row.wrong{border-color:rgba(232,64,64,0.3);background:rgba(232,64,64,0.02);}
+.team-name{font-size:0.86rem;font-weight:600;display:flex;align-items:center;gap:5px;}
+.team-name.home{text-align:right;justify-content:flex-end;}
+.score-wrap{display:flex;align-items:center;gap:4px;}
+.score-input{width:40px;text-align:center;background:var(--surface);border:1px solid var(--border2);color:var(--text);padding:5px 2px;border-radius:5px;font-family:'Bebas Neue',sans-serif;font-size:1.1rem;}
+.score-input:focus{outline:none;border-color:var(--accent);}
+.score-sep{color:var(--muted);font-weight:700;font-size:0.85rem;}
+.pts-pill{font-size:0.73rem;font-weight:700;padding:2px 6px;border-radius:10px;white-space:nowrap;}
+.pts-10{background:#0d3320;color:var(--green);}.pts-mid{background:#2a1e00;color:var(--accent);}.pts-0{background:#2a0a0a;color:var(--red);}
+.phase-header{font-family:'Bebas Neue',sans-serif;font-size:0.85rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;padding:10px 0 5px;border-bottom:1px solid var(--border);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.group-chip{background:var(--accent);color:#080c14;font-size:0.72rem;padding:1px 7px;border-radius:3px;letter-spacing:1px;flex-shrink:0;}
+.match-meta{font-size:0.7rem;color:var(--muted);text-align:center;margin-top:2px;}
+.match-stadium{font-size:0.68rem;color:#3a4a66;}
+.player-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;}
+.player-chip{background:var(--surface2);border:1px solid var(--border);border-radius:20px;padding:7px 15px;cursor:pointer;font-size:0.85rem;font-weight:500;transition:all 0.2s;display:flex;align-items:center;gap:6px;}
+.player-chip:hover{border-color:var(--accent);color:var(--accent);}
+.chip-pts{font-family:'Bebas Neue',sans-serif;color:var(--accent);font-size:1rem;}
+.info-box{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:10px 14px;font-size:0.82rem;color:var(--muted);margin-bottom:12px;}
+.info-box strong{color:var(--text);}
+.admin-row{display:grid;grid-template-columns:1fr auto 1fr auto;align-items:center;gap:8px;padding:8px 12px;background:var(--surface2);border-radius:7px;margin-bottom:5px;border:1px solid var(--border);}
+.admin-row.has-result{border-color:rgba(34,197,94,0.35);}
+.lock-screen{max-width:340px;margin:60px auto;text-align:center;}
+.lock-icon{font-size:2.5rem;margin-bottom:12px;}
+.lock-title{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--accent);margin-bottom:20px;letter-spacing:1px;}
+.stat-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
+.stat-pill{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:9px 14px;text-align:center;flex:1;min-width:70px;}
+.stat-pill .snum{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;}
+.stat-pill .slbl{font-size:0.66rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.s-gold .snum{color:var(--accent);}.s-green .snum{color:var(--green);}.s-blue .snum{color:var(--blue);}.s-red .snum{color:var(--red);}
+#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);z-index:9999;background:var(--green);color:#fff;padding:11px 22px;border-radius:8px;font-weight:600;font-size:0.9rem;opacity:0;transition:all 0.3s;pointer-events:none;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,0.4);}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+#toast.err{background:var(--red);}
+.flex{display:flex;}.gap-8{gap:8px;}.align-center{align-items:center;}.justify-between{justify-content:space-between;}.mt-12{margin-top:12px;}.mt-8{margin-top:8px;}
+hr.div{border:none;border-top:1px solid var(--border);margin:14px 0;}
+/* REGLAMENTO */
+.reg-section{margin-bottom:22px;}
+.reg-title{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--accent);letter-spacing:1px;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.reg-item{display:flex;gap:10px;margin-bottom:8px;font-size:0.88rem;line-height:1.5;}
+.reg-num{font-family:'Bebas Neue',sans-serif;font-size:1rem;color:var(--accent);min-width:22px;}
+.pts-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.85rem;}
+.pts-table th{background:var(--surface3);padding:8px 10px;text-align:left;font-family:'Barlow Condensed',sans-serif;font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;}
+.pts-table td{padding:8px 10px;border-bottom:1px solid var(--border);}
+.pts-table tr:last-child td{border-bottom:none;}
+.ej-box{background:var(--surface2);border-left:3px solid var(--accent);padding:8px 12px;border-radius:0 6px 6px 0;font-size:0.82rem;color:var(--muted);margin-top:6px;}
+.ej-box strong{color:var(--text);}
+/* FIXTURE CARD */
+.fixture-match{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:8px 12px;background:var(--surface2);border-radius:7px;margin-bottom:5px;border:1px solid var(--border);}
+.fixture-match .fmeta{grid-column:1/-1;display:flex;justify-content:center;gap:12px;font-size:0.68rem;color:var(--muted);border-top:1px solid var(--border);margin-top:5px;padding-top:5px;}
+.fixture-match .fmeta span{display:flex;align-items:center;gap:3px;}
+.result-score{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;color:var(--accent);}
+@media(max-width:600px){.header-inner{padding:8px 12px;}.logo-text .title{font-size:1.3rem;}.nav-btn{padding:5px 8px;font-size:0.72rem;}.admin-row{grid-template-columns:1fr auto 1fr auto;}}
+</style>
+</head>
+<body>
+<div id="loading-overlay"><div class="spinner"></div><div class="loading-text">Cargando Prode...</div></div>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-ball">⚽</div>
+      <div class="logo-text"><div class="title">PRODE 2026</div><div class="sub">USA · MEX · CAN</div></div>
+    </div>
+    <nav>
+      <button class="nav-btn active" onclick="showView('ranking')">🏆 Ranking</button>
+      <button class="nav-btn" onclick="showView('predecir')">✏️ Mis Picks</button>
+      <button class="nav-btn" onclick="showView('fixture')">📅 Fixture</button>
+      <button class="nav-btn" onclick="showView('reglamento')">📋 Reglamento</button>
+      <button class="nav-btn" onclick="showView('admin')">⚙️ Admin</button>
+    </nav>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ===== RANKING ===== -->
+<div class="view active" id="view-ranking">
+  <div class="section-header">
+    <div class="section-title">Tabla de Posiciones</div>
+    <div class="text-muted" id="rank-progress">Cargando...</div>
+  </div>
+  <div class="stat-row">
+    <div class="stat-pill s-gold"><div class="snum">10</div><div class="slbl">Exacto</div></div>
+    <div class="stat-pill s-blue"><div class="snum">-1</div><div class="slbl">por gol dif.</div></div>
+    <div class="stat-pill s-green"><div class="snum">≥5</div><div class="slbl">si acertás ganador</div></div>
+    <div class="stat-pill s-red"><div class="snum">0</div><div class="slbl">resultado errado</div></div>
+  </div>
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showRankTab('grupos')">Fase de Grupos</button>
+    <button class="tab-btn" onclick="showRankTab('playoffs')">Playoffs</button>
+    <button class="tab-btn" onclick="showRankTab('global')">Global</button>
+  </div>
+  <div id="rank-grupos"></div>
+  <div id="rank-playoffs" style="display:none"></div>
+  <div id="rank-global" style="display:none"></div>
+</div>
+
+<!-- ===== PREDECIR ===== -->
+<div class="view" id="view-predecir">
+  <div id="screen-select">
+    <div class="card">
+      <div class="card-title">✏️ Mis Predicciones</div>
+      <div class="info-box"><strong>¿Sos nuevo?</strong> Registrate con tu nombre. <strong>¿Ya jugás?</strong> Seleccioná solo tu nombre para cargar tus picks. Podés editarlos hasta que empiece cada partido.</div>
+      <div class="form-group">
+        <label>Nuevo jugador — ingresá tu nombre</label>
+        <div class="flex gap-8">
+          <input type="text" id="inp-new-player" placeholder="Tu nombre..." style="flex:1" maxlength="30" onkeydown="if(event.key==='Enter')registerPlayer()">
+          <button class="btn btn-primary" onclick="registerPlayer()" id="btn-register">Registrarse</button>
+        </div>
+      </div>
+      <hr class="div">
+      <div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;font-weight:600;margin-bottom:6px;">Seleccioná tu nombre</div>
+      <div class="player-grid" id="player-grid"><div class="text-muted">Cargando...</div></div>
+    </div>
+  </div>
+  <div id="screen-picks" style="display:none">
+    <div class="section-header">
+      <div class="section-title">Picks de <span id="cur-player-name" style="color:var(--accent)"></span></div>
+      <button class="btn btn-outline btn-sm" onclick="logoutPlayer()">← Volver</button>
+    </div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="flex justify-between align-center" style="flex-wrap:wrap;gap:8px;">
+        <div>
+          <div style="font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:1px;">Predicciones cargadas</div>
+          <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:var(--accent)" id="pred-count">0 / 104</div>
+        </div>
+        <button class="btn btn-primary" onclick="savePredictions()" id="btn-save">💾 Guardar todo</button>
+      </div>
+      <div class="progress-bar mt-8"><div class="progress-fill" id="pred-progress" style="width:0%"></div></div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="showPickTab('grupos')">Fase de Grupos</button>
+      <button class="tab-btn" onclick="showPickTab('elim')">Playoffs</button>
+    </div>
+    <div id="picks-grupos"></div>
+    <div id="picks-elim" style="display:none"></div>
+  </div>
+</div>
+
+<!-- ===== FIXTURE ===== -->
+<div class="view" id="view-fixture">
+  <div class="section-header">
+    <div class="section-title">Fixture Mundial 2026</div>
+    <div class="text-muted">104 partidos · 48 selecciones</div>
+  </div>
+  <div class="tabs" id="fixture-tabs"></div>
+  <div id="fixture-content"></div>
+</div>
+
+<!-- ===== REGLAMENTO ===== -->
+<div class="view" id="view-reglamento">
+  <div class="section-title" style="margin-bottom:20px;">📋 Reglamento del Prode</div>
+
+  <div class="card">
+    <div class="reg-section">
+      <div class="reg-title">⚽ ¿De qué se trata?</div>
+      <div class="reg-item"><span class="reg-num">→</span><span>Cada participante predice el resultado exacto (goles locales y visitantes) de cada partido del Mundial 2026 antes de que empiece.</span></div>
+      <div class="reg-item"><span class="reg-num">→</span><span>El ranking se actualiza automáticamente a medida que se cargan los resultados oficiales.</span></div>
+      <div class="reg-item"><span class="reg-num">→</span><span>Hay dos premios: uno para el ganador de la <strong>Fase de Grupos</strong> y otro para el ganador de los <strong>Playoffs</strong>.</span></div>
+    </div>
+
+    <div class="reg-section">
+      <div class="reg-title">🎯 Sistema de Puntos</div>
+      <table class="pts-table">
+        <thead><tr><th>Situación</th><th>Puntos</th><th>Ejemplo</th></tr></thead>
+        <tbody>
+          <tr><td>✅ <strong>Resultado exacto</strong> (incl. empate exacto)</td><td><strong style="color:var(--accent)">10 pts</strong></td><td>Predijiste 2-1, salió 2-1 · Predijiste 1-1, salió 1-1</td></tr>
+          <tr><td>🟡 <strong>Empate acertado</strong>, diferencia en goles</td><td><strong style="color:var(--accent)">9 / 8 / 7... pts</strong></td><td>Predijiste 0-0, salió 1-1 → 9 pts · Predijiste 0-0, salió 2-2 → 8 pts</td></tr>
+          <tr><td>🟡 Ganador correcto, diferencia de 1 gol</td><td><strong style="color:var(--accent)">9 pts</strong></td><td>Predijiste 2-0, salió 3-0</td></tr>
+          <tr><td>🟡 Ganador correcto, diferencia de 2 goles</td><td><strong style="color:var(--accent)">8 pts</strong></td><td>Predijiste 1-0, salió 3-0</td></tr>
+          <tr><td>🟡 Ganador/empate correcto, mucha diferencia</td><td><strong style="color:var(--accent)">5 pts mín.</strong></td><td>Siempre mínimo 5 si acertás el signo</td></tr>
+          <tr><td>❌ Resultado incorrecto</td><td><strong style="color:var(--red)">0 pts</strong></td><td>Predijiste 1-0, salió empate · Predijiste empate, salió 1-0</td></tr>
+        </tbody>
+      </table>
+      <div class="ej-box"><strong>Fórmula:</strong> Si acertás el signo del resultado (victoria local, empate o victoria visitante) → 10 puntos menos 1 por cada gol de diferencia entre tu predicción y el resultado real, con un mínimo de 5 puntos.<br><br>
+      <strong>Para empates:</strong> se compara la diferencia de goles de tu predicción con la del resultado. 0-0 vs 1-1 = diferencia 0 → 10 pts. 0-0 vs 2-2 = diferencia 2 → 8 pts.</div>
+    </div>
+
+    <div class="reg-section">
+      <div class="reg-title">🏆 Premios y Pozo</div>
+      <div class="reg-item"><span class="reg-num">1</span><span><strong>Fase de Grupos:</strong> Se calcula con los puntos acumulados únicamente en los 72 partidos de la fase de grupos (partidos 1 al 72). El ganador de esta etapa se lleva el porcentaje del pozo asignado a esta fase.</span></div>
+      <div class="reg-item"><span class="reg-num">2</span><span><strong>Playoffs:</strong> Se calcula con los puntos acumulados en los 32 partidos de eliminación directa (16vos, octavos, cuartos, semifinales, 3er puesto y final). El ganador se lleva el resto del pozo.</span></div>
+      <div class="reg-item"><span class="reg-num">3</span><span>El pozo total = inscripción × cantidad de participantes. La distribución entre grupos y playoffs la define el organizador.</span></div>
+    </div>
+
+    <div class="reg-section">
+      <div class="reg-title">⚖️ Desempate</div>
+      <div class="reg-item"><span class="reg-num">1°</span><span>Mayor cantidad de <strong>resultados exactos</strong> (10 puntos)</span></div>
+      <div class="reg-item"><span class="reg-num">2°</span><span>Mayor cantidad de <strong>resultados acertados</strong> (ganador correcto)</span></div>
+      <div class="reg-item"><span class="reg-num">3°</span><span>El que cargó sus predicciones <strong>primero</strong></span></div>
+    </div>
+
+    <div class="reg-section">
+      <div class="reg-title">📌 Reglas Generales</div>
+      <div class="reg-item"><span class="reg-num">→</span><span>Las predicciones deben cargarse <strong>antes de que arranque cada partido</strong>. Una vez iniciado, ya no se pueden modificar.</span></div>
+      <div class="reg-item"><span class="reg-num">→</span><span>En playoffs, el resultado se toma al <strong>final del tiempo reglamentario</strong> (90 minutos). No se cuenta alargue ni penales.</span></div>
+      <div class="reg-item"><span class="reg-num">→</span><span>Las predicciones son <strong>privadas</strong>: no se pueden ver las de los demás participantes hasta que el partido termine.</span></div>
+      <div class="reg-item"><span class="reg-num">→</span><span>El organizador es el único que puede cargar resultados desde el <strong>Panel Admin</strong>.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN ===== -->
+<div class="view" id="view-admin">
+  <div id="admin-lock">
+    <div class="lock-screen">
+      <div class="lock-icon">🔒</div>
+      <div class="lock-title">Panel Administrador</div>
+      <div class="form-group" style="margin-bottom:10px;">
+        <label>Contraseña</label>
+        <input type="password" id="admin-pass" placeholder="Ingresá la contraseña..." onkeydown="if(event.key==='Enter')adminLogin()">
+      </div>
+      <button class="btn btn-primary w100" style="margin-top:10px" onclick="adminLogin()">Ingresar</button>
+    </div>
+  </div>
+  <div id="admin-panel" style="display:none">
+    <div class="section-header">
+      <div class="section-title">⚙️ Administrador</div>
+      <button class="btn btn-outline btn-sm" onclick="adminLogout()">Cerrar sesión</button>
+    </div>
+    <div class="card">
+      <div class="card-title">💰 Pozo y Premios</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Inscripción por jugador ($)</label>
+          <input type="number" id="inp-inscripcion" placeholder="ej: 5000" oninput="updateConfig()">
+        </div>
+        <div class="form-group">
+          <label>% premio fase de grupos</label>
+          <input type="number" id="inp-pct" value="30" min="10" max="90" oninput="updateConfig()">
+        </div>
+      </div>
+      <div id="config-preview" class="mt-12"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📋 Cargar Resultados</div>
+      <div class="info-box">Al guardar cada resultado, el ranking se recalcula automáticamente para <strong>todos</strong> en tiempo real.</div>
+      <div class="tabs" id="admin-phase-tabs"></div>
+      <div id="admin-match-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">👥 Jugadores Registrados</div>
+      <div id="admin-players"></div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+<div id="toast"></div>
+
+<script>
+// ── SUPABASE ──────────────────────────────────────────────
+const SUPA_URL='https://agcakldzyytgclsxblid.supabase.co';
+const SUPA_KEY='sb_publishable_A4Pavy-EBT43YQxBexUylQ_ym-YQteQ';
+
+async function sbFetch(path,opts={}){
+  const headers={'apikey':SUPA_KEY,'Authorization':'Bearer '+SUPA_KEY,'Content-Type':'application/json','Prefer':opts.prefer!==undefined?opts.prefer:'return=representation',...(opts.extraHeaders||{})};
+  const res=await fetch(SUPA_URL+'/rest/v1/'+path,{method:opts.method||'GET',headers,body:opts.body});
+  if(!res.ok)throw new Error(await res.text());
+  const txt=await res.text();return txt?JSON.parse(txt):[];
+}
+const db={
+  getPlayers:()=>sbFetch('players?order=created_at.asc'),
+  addPlayer:name=>sbFetch('players',{method:'POST',body:JSON.stringify({name})}),
+  deletePlayer:id=>sbFetch(`players?id=eq.${id}`,{method:'DELETE',prefer:''}),
+  getPredictions:pid=>sbFetch(`predictions?player_id=eq.${pid}`),
+  getAllPredictions:()=>sbFetch('predictions'),
+  upsertPredictions:rows=>sbFetch('predictions',{method:'POST',extraHeaders:{'Prefer':'resolution=merge-duplicates,return=representation'},body:JSON.stringify(rows),prefer:undefined}),
+  getResults:()=>sbFetch('results'),
+  upsertResult:(match_id,local,visitante)=>sbFetch('results',{method:'POST',extraHeaders:{'Prefer':'resolution=merge-duplicates,return=representation'},body:JSON.stringify({match_id,local,visitante,updated_at:new Date().toISOString()}),prefer:undefined}),
+  getConfig:()=>sbFetch('config'),
+  upsertConfig:(key,value)=>sbFetch('config',{method:'POST',extraHeaders:{'Prefer':'resolution=merge-duplicates,return=representation'},body:JSON.stringify({key,value}),prefer:undefined}),
+  deletePredsByPlayer:pid=>sbFetch(`predictions?player_id=eq.${pid}`,{method:'DELETE',prefer:''}),
+};
+
+// ── FLAGS (flagcdn.com - works on all devices including Windows) ──
+const FLAG_CODES={
+  'Mexico':'mx','Mexico':'mx','México':'mx','Sudáfrica':'za','Corea del Sur':'kr','Ecuador':'ec',
+  'Canadá':'ca','Qatar':'qa','Suiza':'ch','Brasil':'br',
+  'Marruecos':'ma','Haití':'ht','Escocia':'gb-sct','Estados Unidos':'us',
+  'Paraguay':'py','Australia':'au','Alemania':'de','Curazao':'cw',
+  'Costa de Marfil':'ci','Venezuela':'ve','Países Bajos':'nl','Japón':'jp',
+  'Túnez':'tn','Bélgica':'be','Egipto':'eg','Irán':'ir',
+  'Nueva Zelanda':'nz','España':'es','Cabo Verde':'cv','Arabia Saudita':'sa',
+  'Uruguay':'uy','Francia':'fr','Senegal':'sn','Noruega':'no',
+  'Argentina':'ar','Argelia':'dz','Austria':'at','Jordania':'jo',
+  'Portugal':'pt','Uzbekistán':'uz','Colombia':'co','Inglaterra':'gb-eng',
+  'Croacia':'hr','Ghana':'gh','Panamá':'pa','Honduras':'hn',
+  'Eslovaquia':'sk','Chile':'cl','Irlanda':'ie','Congo DR':'cd',
+};
+function flag(team){
+  const code=FLAG_CODES[team];
+  if(!code)return '<span style="opacity:0.3;font-size:0.9rem">—</span>';
+  return '<img src="https://flagcdn.com/24x18/'+code+'.png" alt="'+team+'" style="width:22px;height:16px;border-radius:2px;object-fit:cover;vertical-align:middle;box-shadow:0 1px 3px rgba(0,0,0,0.4);">';
+}
+
+// ── FIXTURE DATA ──────────────────────────────────────────
+// Grupos actualizados con datos del sorteo (algunos TBD aún)
+const GROUPS=[
+  {g:'A',teams:['México','Sudáfrica','Corea del Sur','Europa D']},
+  {g:'B',teams:['Canadá','Europa A','Qatar','Suiza']},
+  {g:'C',teams:['Brasil','Marruecos','Haití','Escocia']},
+  {g:'D',teams:['Estados Unidos','Paraguay','Australia','Europa C']},
+  {g:'E',teams:['Alemania','Curazao','Costa de Marfil','Ecuador']},
+  {g:'F',teams:['Países Bajos','Japón','Europa B','Túnez']},
+  {g:'G',teams:['Bélgica','Egipto','Irán','Nueva Zelanda']},
+  {g:'H',teams:['España','Cabo Verde','Arabia Saudita','Uruguay']},
+  {g:'I',teams:['Francia','Senegal','Repechaje 2','Noruega']},
+  {g:'J',teams:['Argentina','Argelia','Austria','Jordania']},
+  {g:'K',teams:['Portugal','Repechaje 1','Uzbekistán','Colombia']},
+  {g:'L',teams:['Inglaterra','Croacia','Ghana','Panamá']},
+];
+
+// Fixture completo con fecha/hora ARG y estadio
+// Formato: {id, group, phase, home, away, fecha, hora, estadio}
+function buildGroupMatches(){
+  // Mapa de todos los partidos con datos reales del fixture FIFA
+  const data=[
+    // JORNADA 1
+    {id:1,g:'A',h:'México',a:'Sudáfrica',f:'Jue 11/6',hr:'16:00',est:'Azteca, Ciudad de México'},
+    {id:2,g:'A',h:'Corea del Sur',a:'Europa D',f:'Jue 11/6',hr:'23:00',est:'Estadio Guadalajara'},
+    {id:3,g:'B',h:'Canadá',a:'Europa A',f:'Vie 12/6',hr:'16:00',est:'BMO Field, Toronto'},
+    {id:4,g:'D',h:'Estados Unidos',a:'Paraguay',f:'Vie 12/6',hr:'22:00',est:'SoFi Stadium, Los Angeles'},
+    {id:5,g:'B',h:'Qatar',a:'Suiza',f:'Sáb 13/6',hr:'16:00',est:'Levis Stadium, San Francisco'},
+    {id:6,g:'C',h:'Brasil',a:'Marruecos',f:'Sáb 13/6',hr:'19:00',est:'MetLife Stadium, New York'},
+    {id:7,g:'C',h:'Haití',a:'Escocia',f:'Sáb 13/6',hr:'22:00',est:'Gillette Stadium, Boston'},
+    {id:8,g:'D',h:'Australia',a:'Europa C',f:'Sáb 13/6',hr:'01:00*',est:'BC Place, Vancouver'},
+    {id:9,g:'E',h:'Alemania',a:'Curazao',f:'Dom 14/6',hr:'14:00',est:'NRG Stadium, Houston'},
+    {id:10,g:'F',h:'Países Bajos',a:'Japón',f:'Dom 14/6',hr:'17:00',est:'AT&T Stadium, Dallas'},
+    {id:11,g:'E',h:'Costa de Marfil',a:'Ecuador',f:'Dom 14/6',hr:'20:00',est:'Lincoln Financial, Philadelphia'},
+    {id:12,g:'F',h:'Europa B',a:'Túnez',f:'Dom 14/6',hr:'23:00',est:'Estadio Monterrey'},
+    {id:13,g:'H',h:'España',a:'Cabo Verde',f:'Lun 15/6',hr:'13:00',est:'Mercedes-Benz Stadium, Atlanta'},
+    {id:14,g:'G',h:'Bélgica',a:'Egipto',f:'Lun 15/6',hr:'16:00',est:'Lumen Field, Seattle'},
+    {id:15,g:'H',h:'Arabia Saudita',a:'Uruguay',f:'Lun 15/6',hr:'19:00',est:'Hard Rock Stadium, Miami'},
+    {id:16,g:'G',h:'Irán',a:'Nueva Zelanda',f:'Lun 15/6',hr:'22:00',est:'SoFi Stadium, Los Angeles'},
+    {id:17,g:'I',h:'Francia',a:'Senegal',f:'Mar 16/6',hr:'16:00',est:'MetLife Stadium, New York'},
+    {id:18,g:'I',h:'Repechaje 2',a:'Noruega',f:'Mar 16/6',hr:'19:00',est:'Gillette Stadium, Boston'},
+    {id:19,g:'J',h:'Argentina',a:'Argelia',f:'Mar 16/6',hr:'22:00',est:'Arrowhead Stadium, Kansas City'},
+    {id:20,g:'J',h:'Austria',a:'Jordania',f:'Mar 16/6',hr:'01:00*',est:'Levis Stadium, San Francisco'},
+    {id:21,g:'K',h:'Portugal',a:'Repechaje 1',f:'Mié 17/6',hr:'14:00',est:'NRG Stadium, Houston'},
+    {id:22,g:'L',h:'Inglaterra',a:'Croacia',f:'Mié 17/6',hr:'17:00',est:'AT&T Stadium, Dallas'},
+    {id:23,g:'L',h:'Ghana',a:'Panamá',f:'Mié 17/6',hr:'20:00',est:'BMO Field, Toronto'},
+    {id:24,g:'K',h:'Uzbekistán',a:'Colombia',f:'Mié 17/6',hr:'23:00',est:'Azteca, Ciudad de México'},
+    // JORNADA 2
+    {id:25,g:'A',h:'Europa D',a:'Sudáfrica',f:'Jue 18/6',hr:'13:00',est:'Mercedes-Benz Stadium, Atlanta'},
+    {id:26,g:'B',h:'Suiza',a:'Europa A',f:'Jue 18/6',hr:'16:00',est:'SoFi Stadium, Los Angeles'},
+    {id:27,g:'B',h:'Canadá',a:'Qatar',f:'Jue 18/6',hr:'19:00',est:'BC Place, Vancouver'},
+    {id:28,g:'A',h:'México',a:'Corea del Sur',f:'Jue 18/6',hr:'22:00',est:'Estadio Guadalajara'},
+    {id:29,g:'D',h:'Estados Unidos',a:'Australia',f:'Vie 19/6',hr:'16:00',est:'Lumen Field, Seattle'},
+    {id:30,g:'C',h:'Escocia',a:'Marruecos',f:'Vie 19/6',hr:'19:00',est:'Gillette Stadium, Boston'},
+    {id:31,g:'C',h:'Brasil',a:'Haití',f:'Vie 19/6',hr:'22:00',est:'Lincoln Financial, Philadelphia'},
+    {id:32,g:'D',h:'Europa C',a:'Paraguay',f:'Vie 19/6',hr:'01:00*',est:'Levis Stadium, San Francisco'},
+    {id:33,g:'F',h:'Países Bajos',a:'Europa B',f:'Sáb 20/6',hr:'14:00',est:'NRG Stadium, Houston'},
+    {id:34,g:'E',h:'Alemania',a:'Costa de Marfil',f:'Sáb 20/6',hr:'17:00',est:'BMO Field, Toronto'},
+    {id:35,g:'E',h:'Ecuador',a:'Curazao',f:'Sáb 20/6',hr:'21:00',est:'Arrowhead Stadium, Kansas City'},
+    {id:36,g:'F',h:'Túnez',a:'Japón',f:'Sáb 20/6',hr:'01:00*',est:'Estadio Monterrey'},
+    {id:37,g:'H',h:'España',a:'Arabia Saudita',f:'Dom 21/6',hr:'13:00',est:'Mercedes-Benz Stadium, Atlanta'},
+    {id:38,g:'G',h:'Bélgica',a:'Irán',f:'Dom 21/6',hr:'16:00',est:'SoFi Stadium, Los Angeles'},
+    {id:39,g:'H',h:'Uruguay',a:'Cabo Verde',f:'Dom 21/6',hr:'19:00',est:'Hard Rock Stadium, Miami'},
+    {id:40,g:'G',h:'Nueva Zelanda',a:'Egipto',f:'Dom 21/6',hr:'22:00',est:'BC Place, Vancouver'},
+    {id:41,g:'J',h:'Argentina',a:'Austria',f:'Lun 22/6',hr:'14:00',est:'AT&T Stadium, Dallas'},
+    {id:42,g:'I',h:'Francia',a:'Repechaje 2',f:'Lun 22/6',hr:'18:00',est:'Lincoln Financial, Philadelphia'},
+    {id:43,g:'I',h:'Noruega',a:'Senegal',f:'Lun 22/6',hr:'21:00',est:'MetLife Stadium, New York'},
+    {id:44,g:'J',h:'Jordania',a:'Argelia',f:'Lun 22/6',hr:'00:00*',est:'Levis Stadium, San Francisco'},
+    {id:45,g:'K',h:'Portugal',a:'Uzbekistán',f:'Mar 23/6',hr:'14:00',est:'NRG Stadium, Houston'},
+    {id:46,g:'L',h:'Inglaterra',a:'Ghana',f:'Mar 23/6',hr:'17:00',est:'Gillette Stadium, Boston'},
+    {id:47,g:'L',h:'Panamá',a:'Croacia',f:'Mar 23/6',hr:'20:00',est:'BMO Field, Toronto'},
+    {id:48,g:'K',h:'Colombia',a:'Repechaje 1',f:'Mar 23/6',hr:'23:00',est:'Estadio Guadalajara'},
+    // JORNADA 3
+    {id:49,g:'B',h:'Suiza',a:'Canadá',f:'Mié 24/6',hr:'16:00',est:'BC Place, Vancouver'},
+    {id:50,g:'B',h:'Europa A',a:'Qatar',f:'Mié 24/6',hr:'16:00',est:'Lumen Field, Seattle'},
+    {id:51,g:'C',h:'Escocia',a:'Brasil',f:'Mié 24/6',hr:'19:00',est:'Hard Rock Stadium, Miami'},
+    {id:52,g:'C',h:'Marruecos',a:'Haití',f:'Mié 24/6',hr:'19:00',est:'Mercedes-Benz Stadium, Atlanta'},
+    {id:53,g:'A',h:'Europa D',a:'México',f:'Mié 24/6',hr:'22:00',est:'Azteca, Ciudad de México'},
+    {id:54,g:'A',h:'Sudáfrica',a:'Corea del Sur',f:'Mié 24/6',hr:'22:00',est:'Estadio Monterrey'},
+    {id:55,g:'E',h:'Ecuador',a:'Alemania',f:'Jue 25/6',hr:'17:00',est:'MetLife Stadium, New York'},
+    {id:56,g:'E',h:'Curazao',a:'Costa de Marfil',f:'Jue 25/6',hr:'17:00',est:'Lincoln Financial, Philadelphia'},
+    {id:57,g:'F',h:'Túnez',a:'Países Bajos',f:'Jue 25/6',hr:'20:00',est:'Arrowhead Stadium, Kansas City'},
+    {id:58,g:'F',h:'Japón',a:'Europa B',f:'Jue 25/6',hr:'20:00',est:'AT&T Stadium, Dallas'},
+    {id:59,g:'D',h:'Europa C',a:'Estados Unidos',f:'Jue 25/6',hr:'23:00',est:'SoFi Stadium, Los Angeles'},
+    {id:60,g:'D',h:'Paraguay',a:'Australia',f:'Jue 25/6',hr:'23:00',est:'Levis Stadium, San Francisco'},
+    {id:61,g:'I',h:'Noruega',a:'Francia',f:'Vie 26/6',hr:'16:00',est:'Gillette Stadium, Boston'},
+    {id:62,g:'I',h:'Senegal',a:'Repechaje 2',f:'Vie 26/6',hr:'16:00',est:'BMO Field, Toronto'},
+    {id:63,g:'H',h:'Uruguay',a:'España',f:'Vie 26/6',hr:'21:00',est:'Estadio Guadalajara'},
+    {id:64,g:'H',h:'Cabo Verde',a:'Arabia Saudita',f:'Vie 26/6',hr:'21:00',est:'NRG Stadium, Houston'},
+    {id:65,g:'G',h:'Nueva Zelanda',a:'Bélgica',f:'Vie 26/6',hr:'00:00*',est:'BC Place, Vancouver'},
+    {id:66,g:'G',h:'Egipto',a:'Irán',f:'Vie 26/6',hr:'00:00*',est:'Lumen Field, Seattle'},
+    {id:67,g:'L',h:'Panamá',a:'Inglaterra',f:'Sáb 27/6',hr:'18:00',est:'MetLife Stadium, New York'},
+    {id:68,g:'L',h:'Croacia',a:'Ghana',f:'Sáb 27/6',hr:'18:00',est:'Lincoln Financial, Philadelphia'},
+    {id:69,g:'K',h:'Colombia',a:'Portugal',f:'Sáb 27/6',hr:'20:30',est:'Hard Rock Stadium, Miami'},
+    {id:70,g:'K',h:'Repechaje 1',a:'Uzbekistán',f:'Sáb 27/6',hr:'20:30',est:'Mercedes-Benz Stadium, Atlanta'},
+    {id:71,g:'J',h:'Jordania',a:'Argentina',f:'Sáb 27/6',hr:'23:00',est:'AT&T Stadium, Dallas'},
+    {id:72,g:'J',h:'Argelia',a:'Austria',f:'Sáb 27/6',hr:'23:00',est:'Arrowhead Stadium, Kansas City'},
+  ];
+  return data.map(d=>({id:d.id,group:d.g,phase:'grupos',home:d.h,away:d.a,fecha:d.f,hora:d.hr,estadio:d.est}));
+}
+
+const ELIM=[
+  // 16vos
+  {id:200,phase:'16vos',home:'2° A',away:'2° B',fecha:'Dom 28/6',hora:'16:00',estadio:'SoFi Stadium, Los Angeles'},
+  {id:201,phase:'16vos',home:'1° E',away:'2° F',fecha:'Lun 29/6',hora:'14:00',estadio:'NRG Stadium, Houston'},
+  {id:202,phase:'16vos',home:'1° E',away:'3° A/B/C/D/F',fecha:'Lun 29/6',hora:'17:30',estadio:'Gillette Stadium, Boston'},
+  {id:203,phase:'16vos',home:'1° F',away:'2° C',fecha:'Lun 29/6',hora:'22:00',estadio:'Estadio Monterrey'},
+  {id:204,phase:'16vos',home:'2° E',away:'2° I',fecha:'Mar 30/6',hora:'14:00',estadio:'AT&T Stadium, Dallas'},
+  {id:205,phase:'16vos',home:'1° I',away:'3° C/D/F/G/H',fecha:'Mar 30/6',hora:'18:00',estadio:'MetLife Stadium, New York'},
+  {id:206,phase:'16vos',home:'1° A',away:'3° C/E/F/H/I',fecha:'Mar 30/6',hora:'22:00',estadio:'Azteca, Ciudad de México'},
+  {id:207,phase:'16vos',home:'1° L',away:'3° E/H/I/J/K',fecha:'Mié 1/7',hora:'13:00',estadio:'Mercedes-Benz Stadium, Atlanta'},
+  {id:208,phase:'16vos',home:'1° G',away:'3° A/E/H/I/J',fecha:'Mié 1/7',hora:'17:00',estadio:'Lumen Field, Seattle'},
+  {id:209,phase:'16vos',home:'1° D',away:'3° B/E/F/I/J',fecha:'Mié 1/7',hora:'21:00',estadio:'Levis Stadium, San Francisco'},
+  {id:210,phase:'16vos',home:'2° K',away:'2° L',fecha:'Jue 2/7',hora:'TBD',estadio:'BMO Field, Toronto'},
+  {id:211,phase:'16vos',home:'1° H',away:'2° J',fecha:'Jue 2/7',hora:'TBD',estadio:'SoFi Stadium, Los Angeles'},
+  {id:212,phase:'16vos',home:'1° B',away:'3° E/F/G/I/J',fecha:'Jue 2/7',hora:'TBD',estadio:'BC Place, Vancouver'},
+  {id:213,phase:'16vos',home:'2° D',away:'2° G',fecha:'Vie 3/7',hora:'15:00',estadio:'AT&T Stadium, Dallas'},
+  {id:214,phase:'16vos',home:'1° J',away:'2° H',fecha:'Vie 3/7',hora:'19:00',estadio:'Hard Rock Stadium, Miami'},
+  {id:215,phase:'16vos',home:'1° K',away:'3° D/E/I/J/L',fecha:'Vie 3/7',hora:'22:30',estadio:'Arrowhead Stadium, Kansas City'},
+  // Octavos
+  {id:220,phase:'octavos',home:'W 73',away:'W 75',fecha:'Sáb 4/7',hora:'14:00',estadio:'NRG Stadium, Houston'},
+  {id:221,phase:'octavos',home:'W 74',away:'W 77',fecha:'Sáb 4/7',hora:'18:00',estadio:'Lincoln Financial, Philadelphia'},
+  {id:222,phase:'octavos',home:'W 76',away:'W 78',fecha:'Dom 5/7',hora:'17:00',estadio:'MetLife Stadium, New York'},
+  {id:223,phase:'octavos',home:'W 79',away:'W 80',fecha:'Dom 5/7',hora:'21:00',estadio:'Azteca, Ciudad de México'},
+  {id:224,phase:'octavos',home:'W 83',away:'W 84',fecha:'Lun 6/7',hora:'16:00',estadio:'AT&T Stadium, Dallas'},
+  {id:225,phase:'octavos',home:'W 81',away:'W 82',fecha:'Lun 6/7',hora:'21:00',estadio:'Lumen Field, Seattle'},
+  {id:226,phase:'octavos',home:'W 86',away:'W 88',fecha:'Mar 7/7',hora:'13:00',estadio:'Mercedes-Benz Stadium, Atlanta'},
+  {id:227,phase:'octavos',home:'W 85',away:'W 87',fecha:'Mar 7/7',hora:'17:00',estadio:'BC Place, Vancouver'},
+  // Cuartos
+  {id:230,phase:'cuartos',home:'W Oct-1',away:'W Oct-2',fecha:'Jue 9/7',hora:'17:00',estadio:'Gillette Stadium, Boston'},
+  {id:231,phase:'cuartos',home:'W Oct-5',away:'W Oct-6',fecha:'Vie 10/7',hora:'16:00',estadio:'SoFi Stadium, Los Angeles'},
+  {id:232,phase:'cuartos',home:'W Oct-3',away:'W Oct-4',fecha:'Sáb 11/7',hora:'18:00',estadio:'Hard Rock Stadium, Miami'},
+  {id:233,phase:'cuartos',home:'W Oct-7',away:'W Oct-8',fecha:'Sáb 11/7',hora:'22:00',estadio:'Arrowhead Stadium, Kansas City'},
+  // Semis
+  {id:240,phase:'semifinal',home:'W Cto-1',away:'W Cto-2',fecha:'Mar 14/7',hora:'16:00',estadio:'AT&T Stadium, Dallas'},
+  {id:241,phase:'semifinal',home:'W Cto-3',away:'W Cto-4',fecha:'Mié 15/7',hora:'16:00',estadio:'Mercedes-Benz Stadium, Atlanta'},
+  // 3er puesto + Final
+  {id:242,phase:'3er puesto',home:'Perdedor SF-1',away:'Perdedor SF-2',fecha:'Sáb 18/7',hora:'18:00',estadio:'Hard Rock Stadium, Miami'},
+  {id:250,phase:'final',home:'W SF-1',away:'W SF-2',fecha:'Dom 19/7',hora:'16:00',estadio:'MetLife Stadium, New York'},
+];
+
+const GROUP_MATCHES=buildGroupMatches();
+const ALL_MATCHES=[...GROUP_MATCHES,...ELIM];
+
+// ── STATE ─────────────────────────────────────────────────
+let S={players:[],results:{},allPreds:[],config:{inscripcion:5000,pct_grupos:30}};
+let currentPlayer=null,myPreds={},adminLogged=false,cfgTimer=null;
+
+// ── SCORING ───────────────────────────────────────────────
+function calcPts(pred,result){
+  if(!pred||!result)return null;
+  const pl=parseInt(pred.local),pv=parseInt(pred.visitante),rl=parseInt(result.local),rv=parseInt(result.visitante);
+  if(isNaN(pl)||isNaN(pv)||isNaN(rl)||isNaN(rv))return null;
+  if(pl===rl&&pv===rv)return 10;
+  if(Math.sign(pl-pv)===Math.sign(rl-rv))return Math.max(5,10-Math.abs((pl-pv)-(rl-rv)));
+  return 0;
+}
+function playerStats(playerId,fase){
+  const preds=S.allPreds.filter(p=>String(p.player_id)===String(playerId));
+  const matches=fase==='grupos'?GROUP_MATCHES:fase==='playoffs'?ELIM:ALL_MATCHES;
+  let pts=0,exactos=0,parciales=0,jugados=0;
+  matches.forEach(m=>{
+    const res=S.results[m.id];if(!res)return;jugados++;
+    const pred=preds.find(p=>parseInt(p.match_id)===m.id);
+    const p=calcPts(pred,res);
+    if(p!==null){pts+=p;if(p===10)exactos++;else if(p>0)parciales++;}
+  });
+  return{pts,exactos,parciales,jugados};
+}
+
+// ── RANKING ───────────────────────────────────────────────
+function renderRankSection(elId,fase){
+  const el=document.getElementById(elId);
+  const ins=parseInt(S.config.inscripcion)||0;
+  const pct=parseInt(S.config.pct_grupos)||30;
+  const n=S.players.length;
+  const total=n*ins;
+  const prizeG=Math.round(total*pct/100);
+  const prizeP=total-prizeG;
+  const prize=fase==='grupos'?prizeG:fase==='playoffs'?prizeP:total;
+  const lbl=fase==='grupos'?'Premio Fase de Grupos':fase==='playoffs'?'Premio Playoffs':'Pozo Total';
+  const stats=S.players.map(p=>({...p,...playerStats(p.id,fase)}));
+  stats.sort((a,b)=>b.pts-a.pts||b.exactos-a.exactos);
+  const leader=stats[0];
+  let h=`<div class="prize-banner">
+    <div class="prize-info">
+      <div class="prize-label">${lbl}</div>
+      <div class="prize-amount">$${prize.toLocaleString('es-AR')}</div>
+      <div class="prize-sub">${n} jugadores · $${ins.toLocaleString('es-AR')} inscripción${fase!=='global'?' · '+(fase==='grupos'?pct:100-pct)+'%':''}</div>
+    </div>
+    ${leader?`<div class="prize-leader"><div class="leader-label">Líder actual</div><div class="leader-name">🏆 ${leader.name}</div><div style="font-family:'Bebas Neue',sans-serif;font-size:1.4rem;color:var(--accent)">${leader.pts} pts</div></div>`:''}
+  </div>`;
+  if(!stats.length){h+='<div class="text-muted" style="padding:16px 0;text-align:center">No hay jugadores registrados aún.</div>';}
+  else{
+    h+=`<div class="card" style="padding:0;overflow:hidden"><table class="rank-table"><thead><tr><th style="padding-left:16px">#</th><th>Jugador</th><th>Puntos</th><th>Exactos</th><th>Acertados</th><th>Jugados</th></tr></thead><tbody>`;
+    stats.forEach((p,i)=>{
+      const pc=i===0?'p1':i===1?'p2':i===2?'p3':'';
+      const medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':'';
+      h+=`<tr><td style="padding-left:16px"><span class="rank-pos ${pc}">${medal||i+1}</span></td><td><strong>${p.name}</strong></td><td><span class="rank-pts">${p.pts}</span></td><td><span class="badge badge-green">✓ ${p.exactos}</span></td><td>${p.parciales}</td><td><span style="color:var(--muted)">${p.jugados}</span></td></tr>`;
+    });
+    h+='</tbody></table></div>';
+  }
+  el.innerHTML=h;
+}
+function renderRanking(){
+  const jugados=Object.keys(S.results).length;
+  document.getElementById('rank-progress').textContent=`${jugados} / ${ALL_MATCHES.length} partidos jugados`;
+  renderRankSection('rank-grupos','grupos');
+  renderRankSection('rank-playoffs','playoffs');
+  renderRankSection('rank-global','global');
+}
+function showRankTab(tab){
+  ['grupos','playoffs','global'].forEach(t=>document.getElementById('rank-'+t).style.display=t===tab?'block':'none');
+  document.querySelectorAll('#view-ranking .tab-btn').forEach((b,i)=>b.classList.toggle('active',['grupos','playoffs','global'][i]===tab));
+}
+
+// ── PLAYERS ───────────────────────────────────────────────
+function renderPlayerGrid(){
+  const grid=document.getElementById('player-grid');
+  if(!S.players.length){grid.innerHTML='<div class="text-muted">Aún no hay jugadores registrados.</div>';return;}
+  grid.innerHTML=S.players.map(p=>{
+    const s=playerStats(p.id,'global');
+    return `<div class="player-chip" onclick="selectPlayer('${p.id}','${p.name.replace(/'/g,"\\'")}')">⚽ ${p.name} <span class="chip-pts">${s.pts}pts</span></div>`;
+  }).join('');
+}
+async function registerPlayer(){
+  const inp=document.getElementById('inp-new-player');
+  const name=inp.value.trim();
+  if(!name)return toast('Ingresá tu nombre',true);
+  if(S.players.find(p=>p.name.toLowerCase()===name.toLowerCase()))return toast('Ese nombre ya existe',true);
+  const btn=document.getElementById('btn-register');
+  btn.disabled=true;btn.textContent='Guardando...';
+  try{const res=await db.addPlayer(name);S.players.push(res[0]);inp.value='';renderPlayerGrid();renderRanking();toast('¡Registrado! Ahora seleccioná tu nombre ✅');}
+  catch(e){toast('Error: '+e.message,true);}
+  btn.disabled=false;btn.textContent='Registrarse';
+}
+
+// SEGURIDAD: pedir confirmación de nombre antes de entrar
+function selectPlayer(id,name){
+  const confirm_name=prompt(`Para verificar tu identidad, escribí tu nombre exactamente como aparece:\n(esperado: "${name}")`);
+  if(!confirm_name)return;
+  if(confirm_name.trim().toLowerCase()!==name.toLowerCase()){
+    toast('El nombre no coincide. Intentá de nuevo.',true);return;
+  }
+  _enterPlayer(id,name);
+}
+async function _enterPlayer(id,name){
+  currentPlayer={id,name};
+  document.getElementById('cur-player-name').textContent=name;
+  document.getElementById('screen-select').style.display='none';
+  document.getElementById('screen-picks').style.display='block';
+  try{
+    const preds=await db.getPredictions(id);
+    myPreds={};preds.forEach(p=>{myPreds[p.match_id]={local:p.local,visitante:p.visitante};});
+  }catch(e){myPreds={};}
+  renderPicks();
+}
+function logoutPlayer(){currentPlayer=null;myPreds={};document.getElementById('screen-select').style.display='block';document.getElementById('screen-picks').style.display='none';}
+
+// ── PICKS ─────────────────────────────────────────────────
+function renderPicks(){
+  renderPickSection('picks-grupos',GROUP_MATCHES,true);
+  renderPickSection('picks-elim',ELIM,false);
+  updatePredCount();
+}
+function renderPickSection(elId,matches,isGroups){
+  const el=document.getElementById(elId);el.innerHTML='';
+  let lastLabel='';
+  matches.forEach(m=>{
+    const label=isGroups?`Grupo ${m.group}`:m.phase?.toUpperCase();
+    if(label!==lastLabel){
+      lastLabel=label;
+      const h=document.createElement('div');h.className='phase-header';
+      if(isGroups){const gd=GROUPS.find(g=>g.g===m.group);h.innerHTML=`<span class="group-chip">GRUPO ${m.group}</span><span style="font-size:0.75rem">${gd?gd.teams.map(t=>flag(t)+' '+t).join(' · '):''}</span>`;}
+      else{h.textContent=label;}
+      el.appendChild(h);
+    }
+    el.appendChild(buildPickRow(m));
+  });
+}
+function buildPickRow(m){
+  const pred=myPreds[m.id]||{};
+  const res=S.results[m.id];
+  let rowClass='match-row',ptsHtml='';
+  if(res!==undefined&&pred.local!==undefined){
+    const p=calcPts(pred,res);
+    if(p===10){rowClass+=' exact';ptsHtml=`<span class="pts-pill pts-10">+10</span>`;}
+    else if(p>0){rowClass+=' partial';ptsHtml=`<span class="pts-pill pts-mid">+${p}</span>`;}
+    else{rowClass+=' wrong';ptsHtml=`<span class="pts-pill pts-0">+0</span>`;}
+  }
+  const div=document.createElement('div');div.className=rowClass;
+  const fl_h=flag(m.home),fl_a=flag(m.away);
+  div.innerHTML=`
+    <div class="team-name home"><span>${m.home}</span><span>${fl_h}</span></div>
+    <div>
+      <div class="score-wrap">
+        <input class="score-input" type="number" min="0" max="20" value="${pred.local!==undefined?pred.local:''}" placeholder="-" id="p${m.id}l" oninput="updatePredCount()">
+        <span class="score-sep">—</span>
+        <input class="score-input" type="number" min="0" max="20" value="${pred.visitante!==undefined?pred.visitante:''}" placeholder="-" id="p${m.id}v" oninput="updatePredCount()">
+        ${ptsHtml}
+      </div>
+      <div class="match-meta">📅 ${m.fecha||''} · ⏰ ${m.hora||''}</div>
+      <div class="match-stadium">🏟 ${m.estadio||''}</div>
+    </div>
+    <div class="team-name"><span>${fl_a}</span><span>${m.away}</span></div>`;
+  return div;
+}
+function updatePredCount(){
+  let filled=0;
+  ALL_MATCHES.forEach(m=>{const l=document.getElementById(`p${m.id}l`),v=document.getElementById(`p${m.id}v`);if(l&&v&&l.value!==''&&v.value!=='')filled++;});
+  const total=ALL_MATCHES.length;
+  document.getElementById('pred-count').textContent=`${filled} / ${total}`;
+  document.getElementById('pred-progress').style.width=`${(filled/total)*100}%`;
+}
+async function savePredictions(){
+  if(!currentPlayer)return;
+  const btn=document.getElementById('btn-save');btn.disabled=true;btn.textContent='Guardando...';
+  try{
+    const rows=[];
+    ALL_MATCHES.forEach(m=>{
+      const l=document.getElementById(`p${m.id}l`),v=document.getElementById(`p${m.id}v`);
+      if(l&&v&&l.value!==''&&v.value!=='')rows.push({player_id:currentPlayer.id,match_id:m.id,local:parseInt(l.value),visitante:parseInt(v.value),updated_at:new Date().toISOString()});
+    });
+    for(let i=0;i<rows.length;i+=20)await db.upsertPredictions(rows.slice(i,i+20));
+    rows.forEach(r=>{myPreds[r.match_id]={local:r.local,visitante:r.visitante};});
+    S.allPreds=S.allPreds.filter(p=>String(p.player_id)!==String(currentPlayer.id));
+    rows.forEach(r=>S.allPreds.push(r));
+    renderPicks();renderRanking();
+    toast('✅ Predicciones guardadas correctamente');
+  }catch(e){toast('Error al guardar: '+e.message,true);}
+  btn.disabled=false;btn.textContent='💾 Guardar todo';
+}
+function showPickTab(tab){
+  document.getElementById('picks-grupos').style.display=tab==='grupos'?'block':'none';
+  document.getElementById('picks-elim').style.display=tab==='elim'?'block':'none';
+  document.querySelectorAll('#view-predecir .tab-btn').forEach((b,i)=>b.classList.toggle('active',['grupos','elim'][i]===tab));
+}
+
+// ── FIXTURE VIEW ──────────────────────────────────────────
+function renderFixture(){
+  const tabsEl=document.getElementById('fixture-tabs');
+  const content=document.getElementById('fixture-content');content.innerHTML='';
+  const slices=[
+    {label:'Grupos A–D',groups:['A','B','C','D']},
+    {label:'Grupos E–H',groups:['E','F','G','H']},
+    {label:'Grupos I–L',groups:['I','J','K','L']},
+    {label:'Eliminatorias',groups:null},
+  ];
+  tabsEl.innerHTML=slices.map((s,i)=>`<button class="tab-btn ${i===0?'active':''}" onclick="showFTab(${i})">${s.label}</button>`).join('');
+  slices.forEach((s,si)=>{
+    const div=document.createElement('div');div.id=`ftab-${si}`;div.style.display=si===0?'block':'none';
+    if(s.groups){
+      s.groups.forEach(g=>{
+        const gd=GROUPS.find(x=>x.g===g);
+        const rows=GROUP_MATCHES.filter(m=>m.group===g).map(m=>{
+          const res=S.results[m.id];
+          const sc=res?`<span class="result-score">${res.local} – ${res.visitante}</span>`:`<span style="color:var(--muted)">vs</span>`;
+          const fl_h=flag(m.home),fl_a=flag(m.away);
+          return `<div class="fixture-match">
+            <div class="team-name home"><span>${m.home}</span><span>${fl_h}</span></div>
+            <div style="text-align:center">${sc}</div>
+            <div class="team-name"><span>${fl_a}</span><span>${m.away}</span></div>
+            <div class="fmeta">
+              <span>📅 ${m.fecha}</span>
+              <span>⏰ ${m.hora} (ARG)</span>
+              <span>🏟 ${m.estadio}</span>
+            </div>
+          </div>`;
+        }).join('');
+        div.innerHTML+=`<div class="card"><div class="card-title"><span class="group-chip">GRUPO ${g}</span> ${gd.teams.map(t=>flag(t)+' '+t).join(' · ')}</div>${rows}</div>`;
+      });
+    } else {
+      ['16vos','octavos','cuartos','semifinal','3er puesto','final'].forEach(ph=>{
+        const ms=ELIM.filter(m=>m.phase===ph);
+        const rows=ms.map(m=>{
+          const res=S.results[m.id];
+          const sc=res?`<span class="result-score">${res.local} – ${res.visitante}</span>`:`<span style="color:var(--muted)">vs</span>`;
+          const fl_h=flag(m.home),fl_a=flag(m.away);
+          return `<div class="fixture-match">
+            <div class="team-name home"><span>${m.home}</span><span>${fl_h}</span></div>
+            <div style="text-align:center">${sc}</div>
+            <div class="team-name"><span>${fl_a}</span><span>${m.away}</span></div>
+            <div class="fmeta">
+              <span>📅 ${m.fecha||''}</span>
+              <span>⏰ ${m.hora||''} (ARG)</span>
+              <span>🏟 ${m.estadio||''}</span>
+            </div>
+          </div>`;
+        }).join('');
+        if(rows)div.innerHTML+=`<div class="card"><div class="card-title">${ph.toUpperCase()}</div>${rows}</div>`;
+      });
+    }
+    content.appendChild(div);
+  });
+}
+window.showFTab=function(i){
+  for(let j=0;j<4;j++){const el=document.getElementById(`ftab-${j}`);if(el)el.style.display=j===i?'block':'none';}
+  document.querySelectorAll('#fixture-tabs .tab-btn').forEach((b,j)=>b.classList.toggle('active',j===i));
+};
+
+// ── ADMIN ─────────────────────────────────────────────────
+function adminLogin(){
+  if(document.getElementById('admin-pass').value==='mundial2026'){
+    adminLogged=true;
+    document.getElementById('admin-lock').style.display='none';
+    document.getElementById('admin-panel').style.display='block';
+    renderAdminPanel();
+  }else toast('Contraseña incorrecta',true);
+}
+function adminLogout(){
+  adminLogged=false;
+  document.getElementById('admin-lock').style.display='block';
+  document.getElementById('admin-panel').style.display='none';
+  document.getElementById('admin-pass').value='';
+}
+function renderAdminPanel(){
+  document.getElementById('inp-inscripcion').value=S.config.inscripcion||'';
+  document.getElementById('inp-pct').value=S.config.pct_grupos||30;
+  updateConfigPreview();
+  document.getElementById('admin-phase-tabs').innerHTML=`
+    <button class="tab-btn active" onclick="renderAdminPhases('grupos');setATab(this)">Fase de Grupos</button>
+    <button class="tab-btn" onclick="renderAdminPhases('elim');setATab(this)">Playoffs</button>`;
+  renderAdminPhases('grupos');renderAdminPlayers();
+}
+function setATab(btn){document.querySelectorAll('#admin-phase-tabs .tab-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+function renderAdminPhases(section){
+  const el=document.getElementById('admin-match-list');el.innerHTML='';
+  const matches=section==='grupos'?GROUP_MATCHES:ELIM;
+  let lastLabel='';
+  matches.forEach(m=>{
+    const label=section==='grupos'?`Grupo ${m.group}`:m.phase?.toUpperCase();
+    if(label!==lastLabel){lastLabel=label;const h=document.createElement('div');h.className='phase-header';h.textContent=label;el.appendChild(h);}
+    const res=S.results[m.id];
+    const row=document.createElement('div');row.className='admin-row'+(res?' has-result':'');row.id=`arow-${m.id}`;
+    const fl_h=flag(m.home),fl_a=flag(m.away);
+    row.innerHTML=`
+      <div class="team-name">${fl_h} ${m.home}</div>
+      <div class="score-wrap">
+        <input class="score-input" type="number" min="0" max="20" id="r${m.id}l" value="${res?res.local:''}" placeholder="-">
+        <span class="score-sep">—</span>
+        <input class="score-input" type="number" min="0" max="20" id="r${m.id}v" value="${res?res.visitante:''}" placeholder="-">
+      </div>
+      <div class="team-name">${fl_a} ${m.away}</div>
+      <button class="btn btn-primary btn-sm" onclick="saveResult(${m.id})">✓</button>`;
+    el.appendChild(row);
+  });
+}
+async function saveResult(matchId){
+  const l=document.getElementById(`r${matchId}l`),v=document.getElementById(`r${matchId}v`);
+  if(!l||!v||l.value===''||v.value==='')return toast('Ingresá ambos goles',true);
+  try{
+    await db.upsertResult(matchId,parseInt(l.value),parseInt(v.value));
+    S.results[matchId]={local:parseInt(l.value),visitante:parseInt(v.value)};
+    const row=document.getElementById(`arow-${matchId}`);if(row)row.classList.add('has-result');
+    renderRanking();toast('✅ Resultado guardado — ranking actualizado');
+  }catch(e){toast('Error: '+e.message,true);}
+}
+function renderAdminPlayers(){
+  const el=document.getElementById('admin-players');
+  if(!S.players.length){el.innerHTML='<div class="text-muted">Sin jugadores aún.</div>';return;}
+  el.innerHTML=`<div style="margin-bottom:8px;color:var(--muted);font-size:0.82rem">${S.players.length} jugadores registrados</div>`+
+  S.players.map(p=>{
+    const s=playerStats(p.id,'global');
+    return `<div class="flex align-center justify-between" style="padding:8px 0;border-bottom:1px solid var(--border);">
+      <div>⚽ <strong>${p.name}</strong> <span class="text-muted" style="margin-left:8px">${s.pts} pts · ${s.exactos} exactos</span></div>
+      <button class="btn btn-outline btn-sm" onclick="deletePlayer('${p.id}','${p.name.replace(/'/g,"\\'")}')">🗑</button>
+    </div>`;
+  }).join('');
+}
+async function deletePlayer(id,name){
+  if(!confirm(`¿Eliminar a ${name}? Se borran también sus predicciones.`))return;
+  try{
+    await db.deletePredsByPlayer(id);await db.deletePlayer(id);
+    S.players=S.players.filter(p=>String(p.id)!==String(id));
+    S.allPreds=S.allPreds.filter(p=>String(p.player_id)!==String(id));
+    renderAdminPlayers();renderPlayerGrid();renderRanking();toast('Jugador eliminado');
+  }catch(e){toast('Error: '+e.message,true);}
+}
+function updateConfigPreview(){
+  const ins=parseInt(document.getElementById('inp-inscripcion')?.value)||0;
+  const pct=parseInt(document.getElementById('inp-pct')?.value)||30;
+  const n=S.players.length,total=n*ins;
+  const g=Math.round(total*pct/100),pl=total-g;
+  document.getElementById('config-preview').innerHTML=`
+    <div class="stat-row">
+      <div class="stat-pill s-gold"><div class="snum">$${g.toLocaleString('es-AR')}</div><div class="slbl">Grupos (${pct}%)</div></div>
+      <div class="stat-pill s-green"><div class="snum">$${pl.toLocaleString('es-AR')}</div><div class="slbl">Playoffs (${100-pct}%)</div></div>
+      <div class="stat-pill"><div class="snum">$${total.toLocaleString('es-AR')}</div><div class="slbl">Total (${n} jug.)</div></div>
+    </div>`;
+}
+async function updateConfig(){
+  updateConfigPreview();clearTimeout(cfgTimer);
+  cfgTimer=setTimeout(async()=>{
+    const ins=parseInt(document.getElementById('inp-inscripcion')?.value)||0;
+    const pct=parseInt(document.getElementById('inp-pct')?.value)||30;
+    S.config.inscripcion=ins;S.config.pct_grupos=pct;
+    try{await db.upsertConfig('inscripcion',String(ins));await db.upsertConfig('pct_grupos',String(pct));renderRanking();}catch(e){}
+  },800);
+}
+
+// ── NAV ───────────────────────────────────────────────────
+function showView(view){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+view).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach((b,i)=>b.classList.toggle('active',['ranking','predecir','fixture','reglamento','admin'][i]===view));
+  if(view==='ranking')renderRanking();
+  if(view==='predecir')renderPlayerGrid();
+  if(view==='fixture'){document.getElementById('fixture-content').innerHTML='';renderFixture();}
+}
+
+// ── TOAST ─────────────────────────────────────────────────
+function toast(msg,err=false){
+  const t=document.getElementById('toast');t.textContent=msg;t.className='show'+(err?' err':'');
+  setTimeout(()=>t.className='',3000);
+}
+
+// ── INIT ──────────────────────────────────────────────────
+async function init(){
+  const overlay=document.getElementById('loading-overlay');
+  try{
+    const[players,results,preds,config]=await Promise.all([
+      db.getPlayers(),db.getResults(),db.getAllPredictions(),db.getConfig()
+    ]);
+    S.players=players;S.allPreds=preds;
+    results.forEach(r=>{S.results[r.match_id]={local:r.local,visitante:r.visitante};});
+    config.forEach(c=>{S.config[c.key]=c.value;});
+    renderRanking();renderFixture();renderPlayerGrid();
+    overlay.style.display='none';
+  }catch(e){
+    console.error('Supabase error:',e);
+    // Mostrar error descriptivo en pantalla en lugar de quedarse cargando
+    overlay.innerHTML=`
+      <div style="max-width:420px;text-align:center;padding:20px;">
+        <div style="font-size:2.5rem;margin-bottom:12px;">⚠️</div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.5rem;color:#f0c040;margin-bottom:12px;letter-spacing:1px;">Error de Conexión</div>
+        <div style="font-size:0.9rem;color:#5a6a88;margin-bottom:20px;line-height:1.6;">
+          No se pudo conectar con la base de datos.<br>
+          El problema más común es que la <strong style="color:#dde4f0">API Key de Supabase</strong> no es correcta.<br><br>
+          La clave debe empezar con <strong style="color:#f0c040">eyJ...</strong> (anon public key),<br>
+          no con <em>sb_publishable_...</em>
+        </div>
+        <div style="background:#0f1623;border:1px solid #1e2d45;border-radius:8px;padding:14px;font-size:0.78rem;color:#5a6a88;text-align:left;margin-bottom:20px;">
+          <strong style="color:#dde4f0">Cómo obtenerla:</strong><br>
+          1. Entrá a <strong style="color:#f0c040">supabase.com</strong> → tu proyecto<br>
+          2. Andá a <strong>Project Settings → API</strong><br>
+          3. Copiá la <strong>anon public key</strong> (empieza con eyJ...)<br>
+          4. Reemplazala en el archivo HTML donde dice <code style="color:#f0c040">SUPA_KEY</code>
+        </div>
+        <div style="font-size:0.78rem;color:#3a4a66;">Error técnico: ${e.message.substring(0,120)}</div>
+        <button onclick="location.reload()" style="margin-top:16px;background:#f0c040;color:#080c14;border:none;padding:10px 24px;border-radius:7px;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:0.9rem;letter-spacing:1px;cursor:pointer;text-transform:uppercase;">↺ Reintentar</button>
+      </div>`;
+  }
+}
+init();
+</script>
+</body>
+</html>
